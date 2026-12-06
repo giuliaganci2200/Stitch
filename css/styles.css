@@ -1,0 +1,1224 @@
+/* ==========================================================================
+   1. Variabili CSS (Design System)
+   ========================================================================== */
+:root {
+  /* Palette colori */
+  --pine-bg: #0A2618;
+  --pine-card: #163825;
+  --pine-card-light: #235338;
+  --pine-pill: #071A10;
+  --pine-border: #346649;
+
+  --snow-white: #FFFFFF;
+  --mint-muted: #B8D8C6;
+  --festive-red: #D92D20;
+  --festive-gold: #F4C44E;
+  --festive-gold-dark: #3B2B00;
+  --ivory-card: #FAF4E6;
+  --ivory-ink: #163825;
+
+  /* Tipografia */
+  --font-headline: "Poppins", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+
+  /* Raggi di curvatura */
+  --radius-card: 24px;
+  --radius-door: 18px;
+  --radius-pill: 9999px;
+}
+
+/* ==========================================================================
+   2. Reset & Stili Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--pine-bg);
+  color: var(--snow-white);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Icone Material Symbols */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  font-size: 20px;
+  vertical-align: middle;
+  user-select: none;
+}
+
+/* ==========================================================================
+   3. Layout Principale & Neve Decorativa
+   ========================================================================== */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow-x: hidden;
+  /* Leggero bagliore verde pino al centro per dare profondità */
+  background: radial-gradient(circle at 50% 12%, #143D28 0%, var(--pine-bg) 60%);
+}
+
+.snow-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: 0;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.38);
+  animation: snowfall 10s linear infinite;
+}
+
+.snowflake--gold {
+  background-color: rgba(244, 196, 78, 0.5);
+}
+
+/* ==========================================================================
+   4. Barra Superiore (Header)
+   ========================================================================== */
+.top-bar {
+  width: 100%;
+  max-width: 768px;
+  padding: 18px 16px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: rgba(10, 38, 24, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--pine-border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--pine-card-light);
+  border: 1px solid var(--pine-border);
+  color: var(--festive-gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-title {
+  font-family: var(--font-headline);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.progress-badge {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background-color: var(--festive-red);
+  color: var(--snow-white);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--pine-card);
+  border: 1px solid var(--pine-border);
+  color: var(--snow-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.icon-btn:hover {
+  background-color: var(--pine-card-light);
+}
+
+.icon-btn--dark {
+  width: 40px;
+  height: 40px;
+  background-color: var(--pine-pill);
+}
+
+/* ==========================================================================
+   5. Contenuto Principale, Hero & Barra di Progresso
+   ========================================================================== */
+.main-content {
+  width: 100%;
+  max-width: 768px;
+  padding: 20px 16px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+  position: relative;
+  z-index: 10;
+}
+
+.hero-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0 4px;
+}
+
+.hero-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero-avatar {
+  width: 108px;
+  height: 108px;
+  flex-shrink: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(155deg, #275C3F 0%, #163825 100%);
+  border: 1px solid var(--pine-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-fallback {
+  font-size: 48px;
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--festive-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.4px;
+}
+
+.hero-subtitle {
+  margin: 0;
+  color: var(--mint-muted);
+}
+
+.progress-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mint-muted);
+}
+
+.progress-labels .mono-num {
+  color: var(--snow-white);
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--pine-pill);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--festive-gold),
+    var(--festive-gold) 8px,
+    var(--festive-red) 8px,
+    var(--festive-red) 16px
+  );
+  transition: width 0.3s ease;
+}
+
+/* ==========================================================================
+   6. Card Principale del Calendario & Griglia delle 25 Caselle
+   ========================================================================== */
+.calendar-card {
+  background: linear-gradient(155deg, #275C3F 0%, #163825 65%, #102C1D 100%);
+  border: 1px solid var(--pine-border);
+  border-radius: var(--radius-card);
+  padding: 16px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.string-lights {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 8px;
+  border-bottom: 1px solid rgba(52, 102, 73, 0.6);
+}
+
+.bulb {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  animation: twinkle 2.2s ease-in-out infinite;
+}
+
+.bulb--red { background-color: var(--festive-red); }
+.bulb--gold { background-color: var(--festive-gold); }
+.bulb--white { background-color: var(--snow-white); }
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.legend-pill .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background-color: currentColor;
+}
+
+.legend-pill--opened {
+  background: linear-gradient(155deg, #F7D36A 0%, #DCA32A 100%);
+  color: var(--festive-gold-dark);
+}
+
+.legend-pill--ready {
+  background-color: var(--pine-pill);
+  color: var(--festive-gold);
+  border: 1px solid var(--festive-gold);
+}
+
+/* Griglia Responsive: 3 colonne su mobile, 5 colonne su desktop */
+.doors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.door-tile {
+  position: relative;
+  min-height: 94px;
+  padding: 12px;
+  border-radius: var(--radius-door);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.door-tile:focus-visible,
+.icon-btn:focus-visible,
+.pill-btn:focus-visible,
+.primary-btn:focus-visible,
+.secondary-btn:focus-visible {
+  outline: 2px solid var(--festive-gold);
+  outline-offset: 2px;
+}
+
+/* Stato 1: Casella Bloccata */
+.door--locked {
+  background-color: rgba(22, 56, 37, 0.85);
+  border: 1px solid var(--pine-border);
+  color: var(--mint-muted);
+}
+
+.door--locked:hover {
+  background-color: var(--pine-card);
+}
+
+/* Stato 2: Casella Pronta per essere aperta */
+.door--unlocked {
+  background: linear-gradient(155deg, #2E6E4B 0%, #1B462E 100%);
+  border: 2px solid var(--festive-gold);
+  color: var(--snow-white);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.door--unlocked:hover {
+  transform: scale(1.04);
+}
+
+/* Stato 3: Casella già Aperta */
+.door--opened {
+  background: linear-gradient(155deg, #F7D36A 0%, #DCA32A 100%);
+  border: 2px solid var(--festive-gold);
+  color: var(--festive-gold-dark);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.door--opened:hover {
+  transform: scale(1.03);
+}
+
+/* Casella speciale 25 Dicembre: occupa l'intera riga */
+.door--christmas {
+  grid-column: 1 / -1;
+  min-height: 110px;
+}
+
+.door-day-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--festive-red);
+  color: var(--snow-white);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.door-avatar {
+  width: 44px;
+  height: 44px;
+  margin-top: 4px;
+  border-radius: var(--radius-pill);
+  object-fit: cover;
+  border: 2px solid var(--snow-white);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.door-type {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.door-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--festive-gold);
+}
+
+.door-number {
+  font-family: var(--font-headline);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--snow-white);
+  line-height: 1;
+}
+
+.door-label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.door--unlocked .door-label {
+  color: var(--festive-gold);
+}
+
+.door-christmas-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.door-christmas-img {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid var(--pine-border);
+  background-color: var(--pine-pill);
+}
+
+.door-christmas-title {
+  display: block;
+  font-family: var(--font-headline);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--snow-white);
+  line-height: 1.1;
+}
+
+.door-christmas-sub {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--festive-gold);
+}
+
+/* ==========================================================================
+   7. Footer & Pulsanti Pill
+   ========================================================================== */
+.footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+
+.pill-btn {
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  background-color: var(--pine-card);
+  border: 1px solid var(--pine-border);
+  color: var(--snow-white);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.pill-btn:hover {
+  background-color: var(--pine-card-light);
+}
+
+/* ==========================================================================
+   8. Modali Native (<dialog>)
+   ========================================================================== */
+.modal {
+  width: 92vw;
+  max-width: 448px;
+  padding: 24px;
+  border-radius: var(--radius-card);
+  background-color: var(--pine-card);
+  color: var(--snow-white);
+  border: 1px solid var(--pine-border);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+}
+
+.modal--gold {
+  background: linear-gradient(155deg, #275C3F 0%, #163825 65%, #102C1D 100%);
+  border: 2px solid var(--festive-gold);
+}
+
+.modal::backdrop {
+  background-color: rgba(7, 26, 16, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.modal-title-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.modal-char-img {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  object-fit: cover;
+  border: 2px solid var(--festive-gold);
+}
+
+.modal-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  margin-bottom: 4px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(155deg, #F7D36A 0%, #DCA32A 100%);
+  color: var(--festive-gold-dark);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.modal-pill--muted {
+  background: var(--pine-pill);
+  color: var(--mint-muted);
+  border: 1px solid var(--pine-border);
+}
+
+.modal-title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.modal-subtitle {
+  margin: 2px 0 0;
+  color: var(--mint-muted);
+}
+
+.modal-body-box {
+  margin-bottom: 20px;
+  padding: 16px;
+  border-radius: var(--radius-door);
+  background-color: var(--pine-pill);
+  border: 1px solid var(--pine-border);
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.modal-footer--end {
+  justify-content: flex-end;
+}
+
+.primary-btn {
+  min-height: 44px;
+  padding: 10px 24px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: var(--snow-white);
+  color: var(--pine-bg);
+  font-family: var(--font-headline);
+  font-weight: 600;
+}
+
+.secondary-btn {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background-color: var(--pine-pill);
+  border: 1px solid var(--pine-border);
+  color: var(--mint-muted);
+  font-weight: 600;
+}
+
+/* Contenuto interno delle sorprese */
+.ivory-box {
+  padding: 16px;
+  border-radius: var(--radius-door);
+  background-color: var(--ivory-card);
+  color: var(--ivory-ink);
+  border: 1px solid var(--festive-gold);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ivory-box--coupon {
+  border: 2px dashed var(--festive-red);
+  gap: 12px;
+}
+
+.ivory-box-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--festive-red);
+}
+
+.ivory-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-headline);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ivory-box p {
+  margin: 0;
+}
+
+.coupon-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(244, 196, 78, 0.35);
+  color: var(--festive-gold-dark);
+}
+
+.coupon-btn {
+  width: 100%;
+  padding: 10px 16px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: var(--festive-red);
+  color: var(--snow-white);
+  font-family: var(--font-headline);
+  font-weight: 600;
+}
+
+.coupon-btn--redeemed {
+  background-color: var(--pine-card);
+  color: var(--festive-gold);
+}
+
+.audio-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.audio-box p {
+  margin: 0;
+  color: var(--mint-muted);
+}
+
+.audio-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.play-btn {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(155deg, #F7D36A 0%, #DCA32A 100%);
+  color: var(--festive-gold-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.audio-status {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--festive-gold);
+}
+
+.memory-banner {
+  padding: 10px;
+  border-radius: 12px;
+  background-color: var(--pine-card);
+  color: var(--snow-white);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-headline);
+  font-weight: 600;
+}
+
+.memory-img {
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--festive-gold);
+}
+
+.finale-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.finale-box p {
+  margin: 0;
+}
+
+.finale-img {
+  width: 80px;
+  height: 80px;
+  border-radius: 16px;
+  object-fit: cover;
+  border: 2px solid var(--festive-gold);
+}
+
+.locked-notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--mint-muted);
+}
+
+.locked-notice p {
+  margin: 0;
+}
+
+.locked-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--pine-card);
+  border: 1px solid var(--pine-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Lista Archivio */
+.archive-list {
+  max-height: 290px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.archive-empty {
+  padding: 16px;
+  border-radius: var(--radius-door);
+  background-color: var(--pine-pill);
+  border: 1px solid var(--pine-border);
+  text-align: center;
+  color: var(--mint-muted);
+}
+
+.archive-item {
+  width: 100%;
+  padding: 14px;
+  border-radius: var(--radius-door);
+  background-color: var(--pine-pill);
+  border: 1px solid var(--pine-border);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: border-color 0.2s ease;
+}
+
+.archive-item:hover {
+  border-color: var(--festive-gold);
+}
+
+.archive-item-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.archive-item-left .material-symbols-outlined {
+  color: var(--festive-gold);
+}
+
+.archive-item-title {
+  display: block;
+  font-family: var(--font-headline);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.archive-item-type {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mint-muted);
+}
+
+/* Impostazioni */
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.setting-row,
+.setting-box {
+  padding: 14px;
+  border-radius: var(--radius-door);
+  background-color: var(--pine-pill);
+  border: 1px solid var(--pine-border);
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.setting-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.setting-name {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.setting-desc {
+  display: block;
+  margin: 0;
+  color: var(--mint-muted);
+}
+
+.setting-checkbox {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--festive-gold);
+}
+
+.setting-select {
+  margin-top: 4px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--pine-border);
+  background-color: var(--pine-card);
+  color: var(--snow-white);
+  font: inherit;
+}
+
+/* ==========================================================================
+   9. Schermata Iniziale (Storytelling Babbo Natale)
+   ========================================================================== */
+.welcome-stage {
+  justify-content: space-between;
+  padding: 40px 24px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.story-dots {
+  width: 100%;
+  max-width: 384px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 8px;
+  position: relative;
+  z-index: 10;
+}
+
+.story-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background-color: var(--pine-border);
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.story-dot--done {
+  background-color: rgba(244, 196, 78, 0.6);
+}
+
+.story-dot--active {
+  width: 24px;
+  background-color: var(--festive-gold);
+}
+
+.story-content {
+  width: 100%;
+  max-width: 384px;
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 24px;
+  position: relative;
+  z-index: 10;
+}
+
+.santa-stage {
+  width: 240px;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.santa-img {
+  width: 224px;
+  height: 224px;
+  object-fit: cover;
+}
+
+.santa-fallback {
+  font-size: 96px;
+}
+
+/* Sfumatura radiale morbida per integrare l'immagine sullo sfondo */
+.santa-cutout {
+  -webkit-mask-image: radial-gradient(circle, black 54%, transparent 74%);
+  mask-image: radial-gradient(circle, black 54%, transparent 74%);
+}
+
+.story-text {
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.story-body {
+  margin: 0;
+  max-width: 320px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--mint-muted);
+}
+
+.welcome-footer {
+  width: 100%;
+  max-width: 384px;
+  padding-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 10;
+}
+
+.welcome-cta {
+  width: 100%;
+  min-height: 48px;
+  padding: 14px 24px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background-color: var(--snow-white);
+  color: var(--pine-bg);
+  font-family: var(--font-headline);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.welcome-cta:hover {
+  opacity: 0.94;
+}
+
+.welcome-cta:active {
+  transform: scale(0.98);
+}
+
+.welcome-cta--gold {
+  background: linear-gradient(155deg, #F7D36A 0%, #DCA32A 100%);
+  color: var(--festive-gold-dark);
+}
+
+.replay-btn {
+  padding: 8px 16px;
+  border: none;
+  background: none;
+  color: var(--mint-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.replay-btn:hover {
+  color: var(--snow-white);
+}
+
+.welcome-cta:focus-visible,
+.replay-btn:focus-visible {
+  outline: 2px solid var(--festive-gold);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   10. Animazioni & Responsive
+   ========================================================================== */
+@keyframes twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.88); }
+}
+
+@keyframes snowfall {
+  0% { transform: translateY(-16px) translateX(0); opacity: 0; }
+  15% { opacity: 0.7; }
+  85% { opacity: 0.7; }
+  100% { transform: translateY(600px) translateX(18px); opacity: 0; }
+}
+
+@keyframes santaBounce {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  30% { transform: translateY(-12px) rotate(1.5deg); }
+  60% { transform: translateY(-4px) rotate(-1deg); }
+}
+
+@keyframes santaStepHop {
+  0% { transform: scale(1) translateY(0); }
+  40% { transform: scale(1.06) translateY(-16px) rotate(3deg); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+@keyframes sleighFlyOff {
+  0% { transform: translateY(0) translateX(0) scale(1) rotate(0deg); opacity: 1; }
+  25% { transform: translateY(-16px) translateX(-12px) scale(1.05) rotate(-4deg); opacity: 1; }
+  100% { transform: translateY(-140px) translateX(340px) scale(0.65) rotate(-14deg); opacity: 0; }
+}
+
+@keyframes doorShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+@keyframes doorPop {
+  0% { transform: scale(0.93); }
+  60% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+.santa-bounce { animation: santaBounce 2.6s ease-in-out infinite; }
+.santa-hop { animation: santaStepHop 420ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.santa-fly-off { animation: sleighFlyOff 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.door-shake { animation: doorShake 260ms ease-in-out; }
+.door-pop { animation: doorPop 340ms ease-out; }
+
+.reduce-motion .snowflake,
+.reduce-motion .bulb,
+.reduce-motion .door-tile {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake,
+  .bulb,
+  .door-tile,
+  .santa-bounce,
+  .santa-hop,
+  .santa-fly-off {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Da tablet in su: griglia a 5 colonne e titolo più grande */
+@media (min-width: 768px) {
+  .hero-title {
+    font-size: 34px;
+  }
+
+  .calendar-card {
+    padding: 24px;
+  }
+
+  .doors-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}

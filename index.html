@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendario dell'Avvento — Edizione 3D</title>
+
+  <!-- Font Google utilizzati dal design -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@600;700&family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Stile condiviso e script modulari -->
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/welcome.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <!-- =======================================================================
+       Vista 1: Schermata Iniziale (Storia di Babbo Natale)
+       ======================================================================= -->
+  <main id="story-stage" class="app-shell welcome-stage">
+    <!-- Livello decorativo per la neve -->
+    <div class="snow-layer" aria-hidden="true">
+      <span class="snowflake" style="left: 12%; width: 8px; height: 8px;"></span>
+      <span class="snowflake snowflake--gold" style="left: 36%; width: 6px; height: 6px; animation-delay: 2.2s;"></span>
+      <span class="snowflake" style="left: 70%; width: 10px; height: 10px; animation-delay: 4.5s;"></span>
+      <span class="snowflake" style="left: 88%; width: 6px; height: 6px; animation-delay: 1.3s;"></span>
+    </div>
+
+    <!-- Indicatori di avanzamento dei 4 passaggi -->
+    <header class="story-dots" aria-label="Avanzamento introduzione">
+      <span id="dot-0" class="story-dot story-dot--active"></span>
+      <span id="dot-1" class="story-dot"></span>
+      <span id="dot-2" class="story-dot"></span>
+      <span id="dot-3" class="story-dot"></span>
+    </header>
+
+    <!-- Sezione centrale: illustrazione e testo del racconto -->
+    <section class="story-content" aria-label="Racconto di Babbo Natale">
+      <span id="santa-laugh" class="eyebrow">Ho Ho Ho!</span>
+
+      <div class="santa-stage">
+        <img
+          id="santa-img"
+          src="assets/santa.png"
+          alt="Babbo Natale 3D che saltella e racconta il calendario dell'Avvento"
+          class="santa-img santa-bounce santa-cutout"
+          onerror="this.style.display='none'; this.nextElementSibling.hidden=false;"
+        >
+        <span class="santa-fallback" hidden aria-hidden="true">🎅</span>
+      </div>
+
+      <div class="story-text">
+        <h1 id="story-title" class="hero-title">Ciao, sono Babbo Natale!</h1>
+        <p id="story-body" class="story-body">
+          Ho preparato un calendario dell'Avvento speciale con 25 piccole sorprese solo per te.
+        </p>
+      </div>
+    </section>
+
+    <!-- Pulsanti in basso -->
+    <footer class="welcome-footer">
+      <button id="next-step-btn" type="button" class="welcome-cta">
+        <span id="next-step-label">Continua</span>
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+      </button>
+
+      <a id="enter-calendar-link" href="#calendario" class="welcome-cta welcome-cta--gold is-hidden">
+        <span>Apri il Calendario</span>
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+      </a>
+
+      <button id="replay-btn" type="button" class="replay-btn is-hidden">
+        Rivedi la storia
+      </button>
+    </footer>
+  </main>
+
+  <!-- =======================================================================
+       Vista 2: Calendario dell'Avvento (25 Caselle)
+       ======================================================================= -->
+  <div id="app-root" class="app-shell is-hidden">
+    <!-- Livello decorativo per la neve (nascosto agli screen reader) -->
+    <div id="snow-layer" class="snow-layer" aria-hidden="true">
+      <span class="snowflake" style="left: 10%; width: 8px; height: 8px;"></span>
+      <span class="snowflake snowflake--gold" style="left: 32%; width: 6px; height: 6px; animation-delay: 2.5s;"></span>
+      <span class="snowflake" style="left: 68%; width: 10px; height: 10px; animation-delay: 4.8s;"></span>
+      <span class="snowflake" style="left: 88%; width: 6px; height: 6px; animation-delay: 1.2s;"></span>
+    </div>
+
+    <!-- Barra superiore -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <span class="material-symbols-outlined">ac_unit</span>
+        </span>
+        <span class="brand-title">Calendario dell'Avvento</span>
+      </div>
+
+      <div class="top-actions">
+        <span id="progress-badge" class="progress-badge" role="status" aria-live="polite">
+          <span id="progress-text">0 / 25</span>
+        </span>
+        <button id="btn-archive" type="button" class="icon-btn" aria-label="Apri archivio caselle">
+          <span class="material-symbols-outlined" aria-hidden="true">auto_stories</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Contenuto principale -->
+    <main class="main-content">
+      <!-- Sezione Hero e Barra di Progresso -->
+      <section class="hero-section" aria-label="Benvenuto e Progresso">
+        <div class="hero-row">
+          <div class="hero-avatar">
+            <img
+              src="assets/santa.png"
+              alt="Babbo Natale 3D con occhiali da sole"
+              class="hero-img"
+              onerror="this.style.display='none'; this.nextElementSibling.hidden=false;"
+            >
+            <span class="avatar-fallback" hidden aria-hidden="true">🎅</span>
+          </div>
+
+          <div class="hero-text">
+            <span id="status-eyebrow" class="eyebrow">Prime 5 caselle sbloccate</span>
+            <h1 class="hero-title">Sta arrivando il Natale</h1>
+            <p class="hero-subtitle">
+              Ogni giorno fino al 25 dicembre custodisce una lettera, un ricordo o un piccolo dono.
+            </p>
+          </div>
+        </div>
+
+        <div class="progress-block">
+          <div class="progress-labels">
+            <span>Progresso del calendario</span>
+            <span id="progress-percent" class="mono-num">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progress-bar" class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sezione Griglia delle 25 Caselle -->
+      <section class="calendar-card" aria-label="Le 25 Caselle dell'Avvento">
+        <!-- Lucine natalizie decorative -->
+        <div class="string-lights" aria-hidden="true">
+          <span class="bulb bulb--red"></span>
+          <span class="bulb bulb--gold" style="animation-delay: 0.4s;"></span>
+          <span class="bulb bulb--white" style="animation-delay: 0.8s;"></span>
+          <span class="bulb bulb--red" style="animation-delay: 1.2s;"></span>
+          <span class="bulb bulb--gold" style="animation-delay: 1.6s;"></span>
+          <span class="bulb bulb--white" style="animation-delay: 0.3s;"></span>
+          <span class="bulb bulb--red" style="animation-delay: 0.9s;"></span>
+          <span class="bulb bulb--gold" style="animation-delay: 1.4s;"></span>
+        </div>
+
+        <div class="calendar-header">
+          <h2 class="section-title">Le 25 Caselle</h2>
+          <div class="legend">
+            <span class="legend-pill legend-pill--opened">
+              <span class="dot"></span>
+              Aperta
+            </span>
+            <span class="legend-pill legend-pill--ready">
+              <span class="dot"></span>
+              Pronta
+            </span>
+          </div>
+        </div>
+
+        <!-- La griglia viene popolata da js/app.js -->
+        <div id="doors-grid" class="doors-grid"></div>
+      </section>
+
+      <!-- Pulsanti di navigazione a piè di pagina -->
+      <footer class="footer-actions">
+        <button id="btn-footer-archive" type="button" class="pill-btn">
+          <span class="material-symbols-outlined" aria-hidden="true">auto_stories</span>
+          <span>Caselle Aperte</span>
+        </button>
+
+        <button id="btn-footer-settings" type="button" class="pill-btn">
+          <span class="material-symbols-outlined" aria-hidden="true">tune</span>
+          <span>Preferenze</span>
+        </button>
+
+        <button id="btn-back-story" type="button" class="pill-btn">
+          <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+          <span>Storia</span>
+        </button>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Modale Sorpresa (usata sia per le caselle aperte che per quelle bloccate) -->
+  <dialog id="surprise-modal" class="modal modal--gold" aria-labelledby="surprise-title">
+    <header class="modal-header">
+      <div class="modal-title-group">
+        <img id="surprise-char-img" src="assets/penguin.png" alt="" class="modal-char-img">
+        <div>
+          <span id="surprise-type-pill" class="modal-pill">Sorpresa</span>
+          <h2 id="surprise-title" class="modal-title">Titolo sorpresa</h2>
+          <p id="surprise-subtitle" class="modal-subtitle">Sottotitolo</p>
+        </div>
+      </div>
+      <button id="close-surprise-x" type="button" class="icon-btn icon-btn--dark" aria-label="Chiudi finestra">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div id="surprise-body" class="modal-body-box"></div>
+
+    <footer class="modal-footer modal-footer--end">
+      <button id="close-surprise-btn" type="button" class="primary-btn">Torna al Calendario</button>
+    </footer>
+  </dialog>
+
+  <!-- Modale Archivio Caselle Aperte -->
+  <dialog id="archive-modal" class="modal" aria-labelledby="archive-title">
+    <header class="modal-header">
+      <div>
+        <h2 id="archive-title" class="modal-title">Archivio Caselle Aperte</h2>
+        <p class="modal-subtitle">Rileggi tutte le sorprese già sbloccate.</p>
+      </div>
+      <button id="close-archive-x" type="button" class="icon-btn icon-btn--dark" aria-label="Chiudi archivio">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div id="archive-list" class="archive-list"></div>
+
+    <footer class="modal-footer modal-footer--end">
+      <button id="close-archive-btn" type="button" class="primary-btn">Torna al Calendario</button>
+    </footer>
+  </dialog>
+
+  <!-- Modale Preferenze -->
+  <dialog id="settings-modal" class="modal" aria-labelledby="settings-title">
+    <header class="modal-header">
+      <div>
+        <h2 id="settings-title" class="modal-title">Preferenze</h2>
+        <p class="modal-subtitle">Personalizza animazioni e giorni sbloccati.</p>
+      </div>
+      <button id="close-settings-x" type="button" class="icon-btn icon-btn--dark" aria-label="Chiudi impostazioni">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="settings-list">
+      <label class="setting-row">
+        <div>
+          <span class="setting-name">Neve e Animazioni</span>
+          <span class="setting-desc">Fiocchi di neve e transizioni fluide</span>
+        </div>
+        <input id="toggle-motion" type="checkbox" checked class="setting-checkbox">
+      </label>
+
+      <div class="setting-box">
+        <label for="preview-date-select" class="setting-name">Modalità Data</label>
+        <p class="setting-desc">Le prime 5 caselle sono subito apribili; puoi testare anche i giorni successivi.</p>
+        <select id="preview-date-select" class="setting-select">
+          <option value="5">Predefinito: Prime 5 caselle sbloccate</option>
+          <option value="12">Anteprima: 12 Dicembre</option>
+          <option value="18">Anteprima: 18 Dicembre</option>
+          <option value="25">Anteprima: 25 Dicembre (Natale)</option>
+          <option value="real">Solo data reale di oggi</option>
+        </select>
+      </div>
+    </div>
+
+    <footer class="modal-footer">
+      <button id="reset-progress-btn" type="button" class="secondary-btn">Reimposta</button>
+      <button id="close-settings-btn" type="button" class="primary-btn">Fatto</button>
+    </footer>
+  </dialog>
+</body>
+</html>
